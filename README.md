@@ -498,8 +498,8 @@ model and the Numviz interchange contract in [`docs/architecture.md`](docs/archi
 recorded results, and the reasoning behind each change are in
 [`benchmarks/README.md`](benchmarks/README.md).
 
-Rough numbers at 100,000 rows on Node 24: `filter` 16ms, `groupBy().aggregate()` 40ms,
-`sort` 125ms, `describe()` 326ms, a 100,000 × 200 join 120ms. Reading `data` costs a deep
+Rough numbers at 100,000 rows on Node 24: `filter` 15ms, `groupBy().aggregate()` 41ms,
+`sort` 125ms, `describe()` 266ms, a 100,000 × 200 join 120ms. Reading `data` costs a deep
 copy — 32ms at that size — so read it once rather than inside a loop.
 
 Two properties are worth knowing before you reach for a large dataset:
@@ -507,7 +507,7 @@ Two properties are worth knowing before you reach for a large dataset:
 - **Every transform copies.** `filter`, `sort`, and `select` each build a new dataset, so
   a chain of _k_ steps touches the data _k_ times. That is what makes datasets immutable
   and safe to share.
-- **`describe()` costs roughly 3.3ms per 100,000 rows per column.** Use
+- **`describe()` costs roughly 2.7ms per 100,000 rows per column.** Use
   `describe("column")` when you only need one.
 
 ### Large files
@@ -539,6 +539,15 @@ The text is a string, so it is in memory either way. What chunking avoids is a s
 representation of it: the array of every tokenized record. `header: false` is the exception,
 because column names depend on the widest record, so the width is measured in a first pass
 that retains nothing.
+
+The difference is what lets a file that does not fit be read at all. On a 500,000-row
+document with the heap capped at 160 MB, a whole-file `parseDelimited()` dies with
+`JavaScript heap out of memory` while `chunkDelimited()` at 5,000 rows per chunk returns all
+500,000 rows. With no cap and a 600,000-row file, the live set during a chunked fold stays
+around 35 MB against 266 MB for the whole-file parse. Peak _process_ memory is a different
+number and can look higher for chunking, because a chunk that is dropped still has to be
+collected: V8 defers that work, so RSS climbs until it decides to reclaim. If you are
+budgeting by RSS rather than by live heap, measure your own workload.
 
 ### Interchange
 

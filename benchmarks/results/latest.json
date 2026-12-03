@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-22T19:04:34.441Z",
+  "generatedAt": "2026-12-03T22:23:07.041Z",
   "node": "v24.22.2",
   "cases": [
     {
@@ -7,9 +7,9 @@
       "name": "createDataset(rows)",
       "rows": 1000,
       "timing": {
-        "median": 0.76994,
-        "min": 0.62026,
-        "p95": 3.23562,
+        "median": 0.77181,
+        "min": 0.58638,
+        "p95": 2.524,
         "samples": 9
       }
     },
@@ -18,9 +18,9 @@
       "name": "data getter (full copy)",
       "rows": 1000,
       "timing": {
-        "median": 0.46055,
-        "min": 0.43131,
-        "p95": 1.36114,
+        "median": 0.4115,
+        "min": 0.29505,
+        "p95": 0.656839,
         "samples": 9
       }
     },
@@ -29,9 +29,9 @@
       "name": "schema getter",
       "rows": 1000,
       "timing": {
-        "median": 0.00101,
-        "min": 0.00056,
-        "p95": 0.00837,
+        "median": 0.00055,
+        "min": 0.00032,
+        "p95": 0.00207,
         "samples": 9
       }
     },
@@ -40,9 +40,9 @@
       "name": "info()",
       "rows": 1000,
       "timing": {
-        "median": 1.107279,
-        "min": 0.25609,
-        "p95": 1.180191,
+        "median": 0.7124,
+        "min": 0.61194,
+        "p95": 1.17692,
         "samples": 9
       }
     },
@@ -51,9 +51,9 @@
       "name": "filter (numeric)",
       "rows": 1000,
       "timing": {
-        "median": 0.45601,
-        "min": 0.18621,
-        "p95": 0.62167,
+        "median": 0.28706,
+        "min": 0.19397,
+        "p95": 0.54289,
         "samples": 9
       }
     },
@@ -62,9 +62,9 @@
       "name": "sort (numeric column)",
       "rows": 1000,
       "timing": {
-        "median": 0.94159,
-        "min": 0.92906,
-        "p95": 1.20884,
+        "median": 0.85807,
+        "min": 0.77635,
+        "p95": 2.22068,
         "samples": 9
       }
     },
@@ -73,9 +73,9 @@
       "name": "select (3 columns)",
       "rows": 1000,
       "timing": {
-        "median": 0.47044,
-        "min": 0.42134,
-        "p95": 0.71607,
+        "median": 0.44998,
+        "min": 0.39448,
+        "p95": 1.49326,
         "samples": 9
       }
     },
@@ -84,9 +84,9 @@
       "name": "groupBy + aggregate",
       "rows": 1000,
       "timing": {
-        "median": 0.42273,
-        "min": 0.36735,
-        "p95": 0.68315,
+        "median": 0.67476,
+        "min": 0.37798,
+        "p95": 1.03243,
         "samples": 9
       }
     },
@@ -95,20 +95,20 @@
       "name": "describe()",
       "rows": 1000,
       "timing": {
-        "median": 3.11222,
-        "min": 2.511169,
-        "p95": 4.86218,
+        "median": 3.54641,
+        "min": 2.54679,
+        "p95": 4.6174,
         "samples": 9
       }
     },
     {
       "group": "transform",
-      "name": "toTable()",
+      "name": "table()",
       "rows": 1000,
       "timing": {
-        "median": 3.15415,
-        "min": 2.02638,
-        "p95": 4.20395,
+        "median": 3.21922,
+        "min": 1.90518,
+        "p95": 4.1783,
         "samples": 9
       }
     },
@@ -117,9 +117,9 @@
       "name": "createDataset(rows)",
       "rows": 25000,
       "timing": {
-        "median": 21.383799,
-        "min": 12.96429,
-        "p95": 27.564089,
+        "median": 22.896489,
+        "min": 13.11406,
+        "p95": 28.407879,
         "samples": 9
       }
     },
@@ -128,9 +128,9 @@
       "name": "data getter (full copy)",
       "rows": 25000,
       "timing": {
-        "median": 5.37447,
-        "min": 5.2189,
-        "p95": 10.69328,
+        "median": 5.39431,
+        "min": 5.253,
+        "p95": 11.73825,
         "samples": 9
       }
     },
@@ -141,7 +141,7 @@
       "timing": {
         "median": 0.00021,
         "min": 0.0002,
-        "p95": 0.00098,
+        "p95": 0.00084,
         "samples": 9
       }
     },
@@ -150,9 +150,9 @@
       "name": "info()",
       "rows": 25000,
       "timing": {
-        "median": 7.06941,
-        "min": 6.64707,
-        "p95": 9.803159,
+        "median": 6.73602,
+        "min": 6.5539,
+        "p95": 7.517,
         "samples": 9
       }
     },
@@ -161,9 +161,9 @@
       "name": "filter (numeric)",
       "rows": 25000,
       "timing": {
-        "median": 3.55882,
-        "min": 3.37251,
-        "p95": 3.76645,
+        "median": 3.38473,
+        "min": 3.32169,
+        "p95": 4.06791,
         "samples": 9
       }
     },
@@ -172,9 +172,9 @@
       "name": "sort (numeric column)",
       "rows": 25000,
       "timing": {
-        "median": 19.02267,
-        "min": 17.649119,
-        "p95": 27.838009,
+        "median": 16.85278,
+        "min": 15.6394,
+        "p95": 20.00704,
         "samples": 9
       }
     },
@@ -183,9 +183,9 @@
       "name": "select (3 columns)",
       "rows": 25000,
       "timing": {
-        "median": 4.75299,
-        "min": 4.71724,
-        "p95": 4.91677,
+        "median": 4.80208,
+        "min": 4.69077,
+        "p95": 5.0116,
         "samples": 9
       }
     },
@@ -194,9 +194,9 @@
       "name": "groupBy + aggregate",
       "rows": 25000,
       "timing": {
-        "median": 7.91544,
-        "min": 7.55381,
-        "p95": 12.223669,
+        "median": 7.787649,
+        "min": 7.31687,
+        "p95": 12.13481,
         "samples": 9
       }
     },
@@ -205,20 +205,20 @@
       "name": "describe()",
       "rows": 25000,
       "timing": {
-        "median": 77.406858,
-        "min": 73.946659,
-        "p95": 86.259639,
+        "median": 80.933459,
+        "min": 74.629239,
+        "p95": 94.230208,
         "samples": 9
       }
     },
     {
       "group": "transform",
-      "name": "toTable()",
+      "name": "table()",
       "rows": 25000,
       "timing": {
-        "median": 1.95797,
-        "min": 1.94136,
-        "p95": 3.80475,
+        "median": 2.01995,
+        "min": 1.91471,
+        "p95": 3.96129,
         "samples": 9
       }
     },
@@ -227,9 +227,9 @@
       "name": "createDataset(rows)",
       "rows": 100000,
       "timing": {
-        "median": 73.593559,
-        "min": 62.235859,
-        "p95": 81.337519,
+        "median": 70.698409,
+        "min": 60.097209,
+        "p95": 102.324729,
         "samples": 9
       }
     },
@@ -238,9 +238,9 @@
       "name": "data getter (full copy)",
       "rows": 100000,
       "timing": {
-        "median": 32.07828,
-        "min": 21.53905,
-        "p95": 41.64611,
+        "median": 35.911689,
+        "min": 21.42014,
+        "p95": 39.562879,
         "samples": 9
       }
     },
@@ -249,9 +249,9 @@
       "name": "schema getter",
       "rows": 100000,
       "timing": {
-        "median": 0.00021,
-        "min": 0.0002,
-        "p95": 0.00066,
+        "median": 0.00026,
+        "min": 0.00022,
+        "p95": 0.00104,
         "samples": 9
       }
     },
@@ -260,9 +260,9 @@
       "name": "info()",
       "rows": 100000,
       "timing": {
-        "median": 28.65128,
-        "min": 28.16229,
-        "p95": 30.46614,
+        "median": 28.85766,
+        "min": 28.31586,
+        "p95": 30.251249,
         "samples": 9
       }
     },
@@ -271,9 +271,9 @@
       "name": "filter (numeric)",
       "rows": 100000,
       "timing": {
-        "median": 16.43671,
-        "min": 15.87114,
-        "p95": 28.920169,
+        "median": 16.06623,
+        "min": 15.261,
+        "p95": 21.91746,
         "samples": 9
       }
     },
@@ -282,9 +282,9 @@
       "name": "sort (numeric column)",
       "rows": 100000,
       "timing": {
-        "median": 125.415918,
-        "min": 103.688298,
-        "p95": 139.868758,
+        "median": 131.881339,
+        "min": 113.640038,
+        "p95": 140.329958,
         "samples": 9
       }
     },
@@ -293,9 +293,9 @@
       "name": "select (3 columns)",
       "rows": 100000,
       "timing": {
-        "median": 19.906899,
-        "min": 19.18213,
-        "p95": 30.66351,
+        "median": 20.231919,
+        "min": 19.31766,
+        "p95": 61.848649,
         "samples": 9
       }
     },
@@ -304,9 +304,9 @@
       "name": "groupBy + aggregate",
       "rows": 100000,
       "timing": {
-        "median": 39.651869,
-        "min": 38.79034,
-        "p95": 41.875009,
+        "median": 43.068019,
+        "min": 40.1876,
+        "p95": 45.110379,
         "samples": 9
       }
     },
@@ -315,20 +315,20 @@
       "name": "describe()",
       "rows": 100000,
       "timing": {
-        "median": 325.943125,
-        "min": 321.224165,
-        "p95": 352.580675,
+        "median": 326.422906,
+        "min": 322.263685,
+        "p95": 344.810585,
         "samples": 9
       }
     },
     {
       "group": "transform",
-      "name": "toTable()",
+      "name": "table()",
       "rows": 100000,
       "timing": {
-        "median": 2.01331,
-        "min": 1.88136,
-        "p95": 3.62221,
+        "median": 2.97917,
+        "min": 2.07709,
+        "p95": 3.66735,
         "samples": 9
       }
     },
@@ -337,9 +337,9 @@
       "name": "inner join on rep_id",
       "rows": 100000,
       "timing": {
-        "median": 119.616328,
-        "min": 112.589468,
-        "p95": 155.406808,
+        "median": 119.546759,
+        "min": 105.557598,
+        "p95": 182.375728,
         "samples": 9
       }
     },
@@ -348,9 +348,9 @@
       "name": "parseDelimited 10,000 rows",
       "rows": 10000,
       "timing": {
-        "median": 19.54616,
-        "min": 17.71589,
-        "p95": 24.501919,
+        "median": 22.462839,
+        "min": 20.12354,
+        "p95": 29.83097,
         "samples": 9
       }
     },
@@ -359,9 +359,86 @@
       "name": "parseDelimited 50,000 rows",
       "rows": 50000,
       "timing": {
-        "median": 116.225169,
-        "min": 113.491178,
-        "p95": 147.175567,
+        "median": 122.883649,
+        "min": 119.700488,
+        "p95": 159.536398,
+        "samples": 9
+      }
+    },
+    {
+      "group": "chunk",
+      "name": "chunkDelimited 10,000 rows (1,000/chunk)",
+      "rows": 10000,
+      "timing": {
+        "median": 35.252159,
+        "min": 27.28808,
+        "p95": 59.289359,
+        "samples": 9
+      }
+    },
+    {
+      "group": "chunk",
+      "name": "reduceChunks 10,000 rows (1,000/chunk)",
+      "rows": 10000,
+      "timing": {
+        "median": 32.992579,
+        "min": 32.37207,
+        "p95": 42.64633,
+        "samples": 9
+      }
+    },
+    {
+      "group": "chunk",
+      "name": "chunkDelimited 50,000 rows (1,000/chunk)",
+      "rows": 50000,
+      "timing": {
+        "median": 176.899138,
+        "min": 168.405788,
+        "p95": 208.682987,
+        "samples": 9
+      }
+    },
+    {
+      "group": "chunk",
+      "name": "reduceChunks 50,000 rows (1,000/chunk)",
+      "rows": 50000,
+      "timing": {
+        "median": 167.963287,
+        "min": 163.877598,
+        "p95": 201.035407,
+        "samples": 9
+      }
+    },
+    {
+      "group": "interchange",
+      "name": "toTableData 25,000 rows",
+      "rows": 25000,
+      "timing": {
+        "median": 8.02408,
+        "min": 7.95461,
+        "p95": 26.50844,
+        "samples": 9
+      }
+    },
+    {
+      "group": "interchange",
+      "name": "toInterchange 25,000 rows",
+      "rows": 25000,
+      "timing": {
+        "median": 9.21442,
+        "min": 9.05666,
+        "p95": 13.9103,
+        "samples": 9
+      }
+    },
+    {
+      "group": "interchange",
+      "name": "toCSV 25,000 rows",
+      "rows": 25000,
+      "timing": {
+        "median": 29.889269,
+        "min": 29.375069,
+        "p95": 36.07053,
         "samples": 9
       }
     },
@@ -370,9 +447,9 @@
       "name": "load -> filter -> sort -> validate",
       "rows": 25000,
       "timing": {
-        "median": 17.37672,
-        "min": 17.153119,
-        "p95": 20.183409,
+        "median": 17.57639,
+        "min": 17.156569,
+        "p95": 19.4446,
         "samples": 9
       }
     }

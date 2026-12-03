@@ -183,6 +183,30 @@ describe("sorted-input variants", () => {
     expect(input).toEqual([5, 1, 4, 2, 3]);
   });
 
+  it("sortedColumn matches the comparator sort for values a typed sort orders differently", () => {
+    // The typed-array fast path is only taken for plain finite numbers. NaN and -0 must
+    // keep the exact positions `Array#sort` gives them: NaN stays where it is and -0 keeps
+    // its identity, which `Object.is` distinguishes from 0.
+    const reference = (values: number[]): number[] => [...values].sort((left, right) => left - right);
+    const cases: number[][] = [
+      [3, NaN, 1, NaN, 2],
+      [0, -0, 1, -1],
+      [-0, -0, 0],
+      [Infinity, -Infinity, 0],
+      [2, 1, NaN],
+      [1, 2, 3],
+      [],
+    ];
+    for (const values of cases) {
+      const expected = reference(values);
+      const actual = sortedColumn(values);
+      expect(actual.length).toBe(expected.length);
+      for (let index = 0; index < expected.length; index += 1) {
+        expect(Object.is(actual[index], expected[index])).toBe(true);
+      }
+    }
+  });
+
   it("percentileOfSorted agrees with percentile", () => {
     const sorted = sortedColumn(SAMPLE);
     for (const p of [0, 10, 25, 50, 75, 90, 100]) {

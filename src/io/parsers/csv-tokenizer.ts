@@ -104,16 +104,56 @@ export function tokenize(text: string, delimiter: string): string[][] {
 }
 
 /**
+ * Yield the first `count` non-blank lines after skipping `skip` of them.
+ *
+ * Deliberately a bounded scan rather than `text.split(/\\r\\n|\\n|\\r/)`: detection reads a
+ * handful of lines from the top of the file, so splitting a 100 MB input would allocate an
+ * array of every line in it to throw almost all of them away. Line boundaries are found by
+ * scanning forward and stopping once enough lines have been seen, so the work and the
+ * allocation are proportional to the sample, not to the input.
+ *
+ * Lines are split on CRLF, LF or CR and blank lines are skipped *before* `skip` is applied,
+ * which is what the previous `split().filter().slice()` chain did. Keeping that order matters:
+ * `skipLines` counts non-blank lines, so a preamble of blank lines must not consume the budget.
+ */
+function* sampledLines(text: string, skip: number, count: number): Generator<string, void, undefined> {
+  if (count <= 0) return;
+  let index = 0;
+  let skipped = 0;
+  let yielded = 0;
+
+  while (index <= text.length) {
+    let end = index;
+    while (end < text.length) {
+      const char = text.charCodeAt(end);
+      if (char === 10 || char === 13) break;
+      end += 1;
+    }
+
+    const line = text.slice(index, end);
+    if (line.trim() !== "") {
+      if (skipped < skip) skipped += 1;
+      else {
+        yield line;
+        yielded += 1;
+        if (yielded >= count) return;
+      }
+    }
+
+    if (end >= text.length) return;
+    // A CRLF pair is one separator, matching the `/\\r\\n|\\n|\\r/` alternation's ordering.
+    index = text.charCodeAt(end) === 13 && text.charCodeAt(end + 1) === 10 ? end + 2 : end + 1;
+  }
+}
+
+/**
  * Choose a delimiter by counting candidates outside quotes.
  *
  * Detection inspects several non-blank lines rather than only the first, so a preamble
  * line (a report title, for example) cannot decide the delimiter for the whole file.
  */
 export function detectDelimiter(text: string, sampleLines = 10, skipLines = 0): string {
-  const lines = text
-    .split(/\r\n|\n|\r/)
-    .filter((line) => line.trim() !== "")
-    .slice(skipLines, skipLines + sampleLines);
+  const lines = [...sampledLines(text, skipLines, sampleLines)];
   if (lines.length === 0) return ",";
 
   let best: { delimiter: string; score: number } = { delimiter: ",", score: 0 };

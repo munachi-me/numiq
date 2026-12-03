@@ -79,6 +79,14 @@ describe("column-oriented objects", () => {
   });
 });
 
+describe("BOM handling", () => {
+  it("strips a UTF-8 BOM, matching the CSV parser", () => {
+    const data = parseJSON('\uFEFF[{"a":1}]');
+    expect(data.columns).toEqual(["a"]);
+    expect(data.data).toEqual([{ a: 1 }]);
+  });
+});
+
 describe("rejected input", () => {
   it("rejects malformed JSON text", () => {
     expect(() => parseJSON("{oops")).toThrow(FormatError);

@@ -244,9 +244,9 @@ ragged columns), documented, not changed. Check `n` when inputs come from differ
 
 ## Release state
 
-`main` is level with `origin/main` at the `v2.0.2` commit. `v1.2.0`, `v1.3.0`, `v1.4.0`,
-`v2.0.0`, `v2.0.1` and `v2.0.2` are tagged, released on GitHub, and published to npm **and**
-GitHub Packages; registry `latest` is `2.0.2`.
+`main` is level with `origin/main` at the `v2.0.3` commit. `v1.2.0`, `v1.3.0`, `v1.4.0`,
+`v2.0.0`, `v2.0.1`, `v2.0.2` and `v2.0.3` are tagged, released on GitHub, and published to npm
+**and** GitHub Packages; registry `latest` is `2.0.3`.
 
 Publishing 2.0.1 locally made the tag-triggered Publish workflow fail at its npm step with
 `You cannot publish over the previously published versions: 2.0.1`. That was the registry's

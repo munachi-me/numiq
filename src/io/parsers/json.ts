@@ -15,8 +15,12 @@ export function parseJSON(
 ): Dataset {
   let value: unknown = input;
   if (typeof input === "string") {
+    // A UTF-8 BOM is not part of the JSON grammar, so `JSON.parse` rejects it. Files saved
+    // by Excel and many Windows tools start with one, and `parseDelimited()` already strips
+    // it, so a BOM-prefixed JSON file must not be the odd one out.
+    const text = input.charCodeAt(0) === 0xfeff ? input.slice(1) : input;
     try {
-      value = JSON.parse(input);
+      value = JSON.parse(text);
     } catch {
       throw new FormatError("Input is not valid JSON.");
     }

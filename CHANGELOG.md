@@ -4,6 +4,50 @@ All notable changes to Numiq are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.3] - 2026-11-28
+
+A performance and reliability pass. No public API was added, removed, or renamed, and no
+valid program changes behaviour. The three fixes below remove work that scaled with the
+whole file, and each is guarded by a test that fails on the previous implementation.
+
+### Fixed
+
+- **Delimiter detection read the whole file to look at its first ten lines.**
+  `detectDelimiter()` split the entire input on every line terminator to get the sample it
+  needed, so the cost was proportional to the file even though the answer only depended on
+  the first few records. On a 6.7 MB file that allocated about 20 MB and took 18 ms; it now
+  touches only the sampled records, allocating 0.01 MB in 0.08 ms. Detection is constant
+  time in the file size: 9 µs at both 10,000 and 200,000 rows. A 20,000-case differential
+  fuzz run against the previous implementation found no behavioural difference, including
+  the `sampleLines: 0` edge case, which still returns `","`.
+- **`parseJSON()` rejected a UTF-8 BOM.** `JSON.parse` does not accept a byte-order mark,
+  and files written by Excel and several Windows tools start with one. `parseDelimited()`
+  already stripped it, and `load()` strips it before parsing either format, so the failure
+  only appeared when calling `parseJSON()` directly on text that had come from elsewhere.
+  Both parsers now agree, and a BOM-prefixed JSON document parses.
+
+### Changed
+
+- **Profiling a numeric column sorts through a typed array.** `describe()`, and every
+  statistic built on `sortedColumn()`, now sorts a `Float64Array` instead of calling
+  `Array#sort` with a comparator. The typed sort makes no per-comparison call into
+  JavaScript, which is about twice as fast on a 100,000-row column once the copies in and
+  out are counted. Profiling a 100,000-row dataset dropped from 327 ms to 266 ms. The fast
+  path is abandoned for any column containing `NaN`, `±Infinity`, or `-0`, because a typed
+  sort orders those differently from the comparator: `NaN` moves to the end instead of
+  staying in place, and `-0` is normalized to `0`, which is visible through `Object.is`.
+  Such columns take the previous code path and produce byte-identical output.
+
+### Added
+
+- Benchmarks for delimiter detection, record tokenization, chunk-size sweeps, and a large
+  grouped aggregation, so the costs above stay visible. Detection is measured at two very
+  different file sizes on purpose: if it ever goes back to reading the whole input, the
+  larger case stops matching the smaller one.
+- A regression test for the sort fast path that compares against `Array#sort` on columns
+  containing `NaN`, `-0`, and infinities, and a regression test for the bounded delimiter
+  scan that counts how many characters of a large input are touched.
+
 ## [2.0.2] - 2026-11-27
 
 ### Fixed

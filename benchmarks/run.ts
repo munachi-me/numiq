@@ -14,6 +14,7 @@ import type { Sample } from "./lib/harness.js";
 import { createDataset } from "../src/core/dataset.js";
 import { parseDelimited } from "../src/io/parsers/csv.js";
 import { chunkDelimited, reduceChunks } from "../src/io/chunk.js";
+import { detectDelimiter, tokenizeRecords } from "../src/io/parsers/csv-tokenizer.js";
 import { toCSV, toInterchange, toTableData } from "../src/io/interchange.js";
 import { pipeline } from "../src/core/pipeline.js";
 
@@ -141,6 +142,38 @@ async function main(): Promise<void> {
       consume(reduceChunks(csv, "csv", (sum, chunk) => sum + chunk.rowCount, 0, { chunkSize: 1_000 })),
     );
   }
+
+  // Chunk size should affect overhead, not correctness. A very small chunk makes the
+  // per-chunk rebuild visible; a chunk larger than the file is the degenerate one-chunk case.
+  const sweepCsv = makeCsv(50_000);
+  for (const chunkSize of [100, 1_000, 10_000]) {
+    await bench("chunk-size", `chunkDelimited 50,000 rows (${chunkSize.toLocaleString()}/chunk)`, 50_000, () =>
+      consume([...chunkDelimited(sweepCsv, "csv", { chunkSize })]),
+    );
+  }
+  console.log("");
+
+  // Delimiter detection reads a sample, not the file. These cases exist to keep it that
+  // way: if detection ever goes back to splitting the whole input, the large-input case
+  // moves from microseconds to milliseconds and the ratio below collapses.
+  console.log("delimiter detection");
+  for (const rows of [10_000, 200_000]) {
+    const csv = makeCsv(rows);
+    await bench("detect", `detectDelimiter ${rows.toLocaleString()} rows`, rows, () => detectDelimiter(csv));
+  }
+  console.log("");
+
+  // Incremental tokenization on its own, so the record walk can be measured without the
+  // dataset construction that normally follows it.
+  console.log("tokenization");
+  for (const rows of [10_000, 50_000]) {
+    const csv = makeCsv(rows);
+    await bench("tokenize", `tokenizeRecords ${rows.toLocaleString()} rows`, rows, () => {
+      let records = 0;
+      for (const record of tokenizeRecords(csv, ",")) records += record.length;
+      return records;
+    });
+  }
   console.log("");
 
   // Conversion, which sits on the boundary to a consumer such as Numviz.
@@ -149,6 +182,19 @@ async function main(): Promise<void> {
   await bench("interchange", "toTableData 25,000 rows", 25_000, () => consume(toTableData(exportData)));
   await bench("interchange", "toInterchange 25,000 rows", 25_000, () => consume(toInterchange(exportData)));
   await bench("interchange", "toCSV 25,000 rows", 25_000, () => consume(toCSV(exportData)));
+
+  // A large grouped aggregation, where the hash table and the per-group reducers both scale.
+  const aggregateData = createDataset(makeSalesRows(100_000));
+  await bench("aggregate", "groupBy 4 groups, 100,000 rows", 100_000, () =>
+    consume(
+      aggregateData.groupBy("region").aggregate({
+        total: { column: "revenue", op: "sum" },
+        mean: { column: "revenue", op: "mean" },
+        orders: { op: "count" },
+        reps: { column: "channel", op: "nunique" },
+      }),
+    ),
+  );
   console.log("");
 
   // A pipeline chain, to catch per-step overhead that single operations hide.
