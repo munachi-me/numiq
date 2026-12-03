@@ -244,18 +244,25 @@ ragged columns), documented, not changed. Check `n` when inputs come from differ
 
 ## Release state
 
-`main` is level with `origin/main` at the `v2.0.2` commit. `v1.2.0`, `v1.3.0`, `v1.4.0`,
-`v2.0.0`, `v2.0.1` and `v2.0.2` are tagged, released on GitHub, and published to npm **and**
-GitHub Packages; registry `latest` is `2.0.2`.
+`main` is level with `origin/main` at the `v2.0.3` commit. `v1.2.0`, `v1.3.0`, `v1.4.0`,
+`v2.0.0`, `v2.0.1`, `v2.0.2` and `v2.0.3` are tagged, released on GitHub, and published to npm
+**and** GitHub Packages; registry `latest` is `2.0.3`.
 
-**2.0.3 is committed and tagged locally but not pushed or published.** The commit is
-`perf: bound delimiter detection, typed sort for profiling, JSON BOM`, and `v2.0.3` is an
-annotated tag on it; the worktree is clean and the full gate is green. Both publish paths are
-blocked in this sandbox: `git push` returns `403` because `GITHUB_TOKEN` is a read-only GitHub
-App installation token despite `GET /repos/...` reporting `push: true`, and no npm token is
-configured (`npm whoami` reports `need auth`, and `NPM_TOKEN`/`NODE_AUTH_TOKEN` are unset).
-To finish the release, push the tag and let the Publish workflow do both registries:
-`git push origin main && git push origin v2.0.3`.
+2.0.3 shipped from CI: pushing the tag ran Publish, which published to both registries with
+signed provenance, and the GitHub release was created from the CHANGELOG entry. `npm view`
+still reported `2.0.2` for several minutes afterwards and `npm install` failed with `ETARGET`
+until the CDN caught up, so judge a release by the authenticated packument and a real install,
+not by the first `npm view`.
+
+The sandbox `GITHUB_TOKEN` cannot push: it is a read-only GitHub App installation token despite
+`GET /repos/...` reporting `push: true`, and it fails with `403 Resource not accessible by
+integration`. Pushing needs a user PAT supplied per session; pass it inline to git and never
+write it to `.npmrc`, `.gitconfig`, or a tracked file:
+
+```
+git -c credential.helper= push https://<PAT>@github.com/munachi-me/numiq.git main
+git -c credential.helper= push https://<PAT>@github.com/munachi-me/numiq.git v2.0.3
+```
 
 Publishing 2.0.1 locally made the tag-triggered Publish workflow fail at its npm step with
 `You cannot publish over the previously published versions: 2.0.1`. That was the registry's
